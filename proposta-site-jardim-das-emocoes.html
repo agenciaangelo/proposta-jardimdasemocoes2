@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta — Site Jardim das Emoções | Agência Ângelo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rosa:   #F2A7C3;
+    --lilas:  #C9A7E8;
+    --verde:  #7EC8A0;
+    --amarelo:#F5D97A;
+    --creme:  #FDF8F2;
+    --creme2: #F5EDE0;
+    --creme3: #EAE0D0;
+    --dark:   #1A1210;
+    --dark2:  #231C18;
+    --dark3:  #2E2520;
+    --texto:  #2A1F18;
+    --suave:  #7A6A60;
+    --lj:     #E8601A;
+    --lj2:    #F07A35;
+    --tw:     rgba(255,255,255,0.9);
+    --ts:     rgba(255,255,255,0.42);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--creme);
+    color: var(--texto);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,18,16,0.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 0 56px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; color: white; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .nav-logo span { color: var(--lj); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.32); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--lj); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex; align-items: center;
+    padding: 120px 56px 80px;
+    position: relative; overflow: hidden;
+  }
+
+  /* Flores decorativas de fundo */
+  .hero-flora {
+    position: absolute; inset: 0;
+    pointer-events: none; overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.07;
+  }
+  .petal.p1 { width: 320px; height: 320px; background: var(--rosa);   top: -80px; right: 100px; transform: rotate(30deg); }
+  .petal.p2 { width: 200px; height: 200px; background: var(--lilas);  bottom: 80px; right: -40px; transform: rotate(-20deg); }
+  .petal.p3 { width: 160px; height: 160px; background: var(--verde);  top: 60%; left: -40px; transform: rotate(50deg); }
+  .petal.p4 { width: 100px; height: 100px; background: var(--amarelo); top: 20%; left: 52%; transform: rotate(15deg); }
+
+  .hero-inner { max-width: 960px; width: 100%; position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+  .hero-left {}
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.26em;
+    text-transform: uppercase; color: var(--rosa);
+    margin-bottom: 24px; opacity: 0; animation: up 0.7s 0.1s forwards;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--rosa); }
+
+  .hero-h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 70px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: white;
+    margin-bottom: 20px;
+    opacity: 0; animation: up 0.7s 0.25s forwards;
+  }
+  .hero-h1 em { font-style: italic; color: var(--rosa); font-weight: 300; }
+
+  .hero-p {
+    font-size: 15px; font-weight: 300; color: var(--ts);
+    max-width: 400px; line-height: 1.85; margin-bottom: 40px;
+    opacity: 0; animation: up 0.7s 0.4s forwards;
+  }
+
+  .hero-meta {
+    display: flex; flex-direction: column; gap: 10px;
+    opacity: 0; animation: up 0.7s 0.52s forwards;
+  }
+
+  .hm-row {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: rgba(255,255,255,0.35);
+  }
+  .hm-row strong { color: rgba(255,255,255,0.7); font-weight: 500; }
+  .hm-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--rosa); flex-shrink: 0; }
+
+  /* Card visual do site */
+  .hero-visual {
+    opacity: 0; animation: up 0.7s 0.5s forwards;
+  }
+
+  .site-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .site-card-bar {
+    background: var(--dark3);
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .site-card-dots { display: flex; gap: 5px; }
+  .site-card-dots span { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .site-card-dots span:nth-child(1) { background: #FF5F57; }
+  .site-card-dots span:nth-child(2) { background: #FFBD2E; }
+  .site-card-dots span:nth-child(3) { background: #28CA41; }
+  .site-card-url {
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    flex: 1; text-align: center;
+    font-family: monospace;
+  }
+
+  .site-card-preview {
+    padding: 28px 24px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  /* Mini preview do site Jardim */
+  .preview-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .preview-logo-area { display: flex; align-items: center; gap: 8px; }
+  .preview-logo-circle { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--rosa), var(--lilas)); }
+  .preview-logo-txt { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.7); }
+  .preview-nav-dots { display: flex; gap: 8px; }
+  .preview-nav-dots span { width: 24px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.1); }
+
+  .preview-hero-block {
+    background: linear-gradient(135deg, rgba(242,167,195,0.12), rgba(201,167,232,0.12));
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+  .preview-hero-block .ph { font-family: 'Fraunces', serif; font-size: 15px; font-style: italic; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+  .preview-hero-block .ps { font-size: 10px; color: rgba(255,255,255,0.3); margin-bottom: 10px; }
+  .preview-btn { display: inline-block; background: var(--rosa); color: white; font-size: 9px; font-weight: 600; padding: 5px 12px; border-radius: 20px; }
+
+  .preview-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+  .preview-card { background: rgba(255,255,255,0.04); border-radius: 6px; padding: 8px; }
+  .preview-card-dot { width: 16px; height: 16px; border-radius: 50%; margin-bottom: 5px; }
+  .preview-card .line { height: 3px; border-radius: 2px; background: rgba(255,255,255,0.08); margin-bottom: 3px; }
+  .preview-card .line.short { width: 60%; }
+
+  @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── LAYOUT ── */
+  .sec { padding: 88px 56px; }
+  .sec-inner { max-width: 960px; margin: 0 auto; }
+  .sec-dark { background: var(--dark2); }
+  .sec-creme2 { background: var(--creme2); }
+  .divisor { border: none; border-top: 1px solid var(--creme3); }
+
+  /* ── HEADER ── */
+  .sh { display: flex; align-items: center; gap: 14px; margin-bottom: 44px; }
+  .sh-n {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em;
+    color: var(--lj); background: rgba(232,96,26,0.07);
+    border: 1px solid rgba(232,96,26,0.18);
+    padding: 4px 10px; border-radius: 4px; flex-shrink: 0;
+  }
+  .sh-t {
+    font-family: 'Fraunces', serif;
+    font-size: 34px; font-weight: 600;
+    color: var(--texto); line-height: 1;
+  }
+  .sec-dark .sh-t { color: white; }
+  .sec-dark .sh-n { background: rgba(232,96,26,0.12); border-color: rgba(232,96,26,0.28); }
+
+  /* ── O QUE INCLUI ── */
+  .incluso-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+  .inc-card {
+    background: white; border: 1px solid var(--creme3);
+    border-radius: 12px; padding: 26px 24px;
+    display: flex; gap: 16px; align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .inc-card:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,0.07); }
+  .inc-icon { font-size: 26px; flex-shrink: 0; }
+  .inc-txt h4 { font-size: 14px; font-weight: 600; color: var(--texto); margin-bottom: 5px; }
+  .inc-txt p  { font-size: 12.5px; color: var(--suave); line-height: 1.65; }
+
+  /* ── PLANOS ── */
+  .planos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .plano {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 36px 32px;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform 0.2s;
+  }
+  .plano:hover { transform: translateY(-3px); }
+  .plano::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.06); }
+  .plano.rec::before { background: linear-gradient(90deg, var(--rosa), var(--lilas)); }
+
+  .plano-badge {
+    display: inline-block; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--rosa); background: rgba(242,167,195,0.1);
+    border: 1px solid rgba(242,167,195,0.25);
+    padding: 3px 10px; border-radius: 20px;
+    margin-bottom: 14px; align-self: flex-start;
+  }
+
+  .plano-nome {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 600; color: white;
+    line-height: 1.15; margin-bottom: 8px;
+  }
+  .plano-nome em { font-style: italic; color: var(--rosa); }
+
+  .plano-desc { font-size: 12.5px; color: var(--ts); line-height: 1.6; margin-bottom: 24px; }
+
+  /* Tabela de preços */
+  .preco-table { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+  .preco-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px;
+  }
+  .preco-row .label { color: rgba(255,255,255,0.42); }
+  .preco-row .valor { font-weight: 600; color: white; }
+  .preco-row .valor.destaque { color: var(--rosa); font-size: 15px; }
+  .preco-sep { height: 1px; background: rgba(255,255,255,0.06); }
+
+  .plano-ul {
+    list-style: none; display: flex; flex-direction: column; gap: 9px;
+    flex: 1; margin-bottom: 24px;
+  }
+  .plano-ul li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: rgba(255,255,255,0.52); line-height: 1.5;
+  }
+  .plano-ul li::before { content: '✓'; color: var(--rosa); font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+
+  .plano-cta {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: rgba(242,167,195,0.1); border: 1px solid rgba(242,167,195,0.3);
+    color: var(--rosa); font-size: 11.5px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 13px 20px; border-radius: 8px; text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .plano-cta:hover { background: rgba(242,167,195,0.2); border-color: rgba(242,167,195,0.5); }
+
+  /* ── MENSALIDADE ── */
+  .mensal-box {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 36px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 40px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .mensal-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--verde), var(--amarelo)); }
+  .mensal-badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--verde); background: rgba(126,200,160,0.1); border: 1px solid rgba(126,200,160,0.25); padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; }
+  .mensal-box h4 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: white; margin-bottom: 8px; }
+  .mensal-box p { font-size: 13.5px; color: var(--ts); line-height: 1.75; }
+  .mensal-preco { text-align: right; }
+  .mensal-preco .valor { font-family: 'Fraunces', serif; font-size: 54px; font-weight: 700; color: white; line-height: 1; }
+  .mensal-preco .valor sup { font-size: 20px; color: var(--verde); vertical-align: super; margin-right: 2px; }
+  .mensal-preco .periodo { font-size: 12px; color: var(--ts); margin-top: 4px; }
+
+  /* ── ADICIONAL ── */
+  .adicional-box {
+    background: rgba(245,217,122,0.06);
+    border: 1px solid rgba(245,217,122,0.18);
+    border-radius: 12px; padding: 28px 32px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 32px; align-items: center; margin-top: 20px;
+  }
+  .adicional-box h4 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; color: white; margin-bottom: 6px; }
+  .adicional-box p { font-size: 13.5px; color: var(--ts); line-height: 1.7; }
+  .adicional-preco { font-family: 'Fraunces', serif; font-size: 38px; font-weight: 700; color: var(--amarelo); white-space: nowrap; }
+  .adicional-preco span { display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; margin-top: 3px; text-align: right; }
+  .adicional-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; background: rgba(245,217,122,0.1); border: 1px solid rgba(245,217,122,0.25); color: var(--amarelo); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 18px; border-radius: 6px; text-decoration: none; transition: background 0.2s; }
+  .adicional-cta:hover { background: rgba(245,217,122,0.2); }
+
+  /* ── PROCESSO ── */
+  .processo { display: flex; flex-direction: column; position: relative; }
+  .processo::before { content: ''; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 1px; background: var(--creme3); }
+  .proc-row { display: grid; grid-template-columns: 40px 1fr; gap: 24px; padding-bottom: 28px; }
+  .proc-dot { width: 40px; height: 40px; border-radius: 50%; background: var(--creme); border: 2px solid rgba(242,167,195,0.4); color: var(--rosa); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; position: relative; z-index: 1; }
+  .proc-body { padding-top: 8px; }
+  .proc-h { font-size: 15px; font-weight: 600; color: var(--texto); margin-bottom: 4px; }
+  .proc-p { font-size: 13.5px; color: var(--suave); line-height: 1.7; max-width: 560px; }
+
+  /* ── CTA FINAL ── */
+  .cta-sec {
+    background: var(--dark);
+    padding: 96px 56px; position: relative; overflow: hidden;
+  }
+  .cta-sec::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(242,167,195,0.08) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .cta-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center; }
+  .cta-h { font-family: 'Fraunces', serif; font-size: 42px; font-weight: 600; color: white; line-height: 1.1; margin-bottom: 12px; }
+  .cta-h em { font-style: italic; color: var(--rosa); }
+  .cta-p { font-size: 14.5px; font-weight: 300; color: var(--ts); line-height: 1.8; max-width: 460px; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--lj); color: white; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 28px; border-radius: 8px; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: background 0.2s, transform 0.2s; }
+  .cta-btn:hover { background: var(--lj2); transform: translateY(-2px); }
+
+  /* ── RODAPÉ ── */
+  footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.05); padding: 34px 56px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .ft-logo { font-size: 14px; font-weight: 600; color: white; }
+  .ft-logo span { color: var(--lj); }
+  .ft-info { font-size: 12px; color: rgba(255,255,255,0.26); text-align: right; line-height: 1.9; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; } .nav-links { display: none; }
+    .hero, .sec, .cta-sec { padding: 80px 24px 60px; } .hero { padding-top: 100px; }
+    .hero-inner, .planos-grid, .incluso-grid { grid-template-columns: 1fr; }
+    .mensal-box, .adicional-box, .cta-inner { grid-template-columns: 1fr; gap: 24px; }
+    .mensal-preco, .adicional-preco { text-align: left; }
+    footer { padding: 28px 24px; } .ft-info { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span>Agência</span> Ângelo</a>
+  <ul class="nav-links">
+    <li><a href="#incluso">O que inclui</a></li>
+    <li><a href="#investimento">Investimento</a></li>
+    <li><a href="#processo">Processo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-flora">
+    <div class="petal p1"></div>
+    <div class="petal p2"></div>
+    <div class="petal p3"></div>
+    <div class="petal p4"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Proposta de Desenvolvimento Web</div>
+      <h1 class="hero-h1">Site oficial do<br><em>Jardim das</em><br>Emoções</h1>
+      <p class="hero-p">O protótipo já está pronto e aprovado. Agora é hora de finalizar, publicar com domínio próprio e garantir que o site esteja sempre atualizado e funcionando.</p>
+      <div class="hero-meta">
+        <div class="hm-row"><div class="hm-dot"></div><span>Preparado para</span><strong>Clínica Jardim das Emoções</strong></div>
+        <div class="hm-row"><div class="hm-dot"></div><span>Preparado por</span><strong>Adson Ângelo</strong></div>
+        <div class="hm-row"><div class="hm-dot"></div><span>Data</span><strong>Julho de 2026</strong></div>
+        <div class="hm-row"><div class="hm-dot"></div><span>Validade</span><strong>15 dias</strong></div>
+      </div>
+    </div>
+
+    <!-- Preview do site -->
+    <div class="hero-visual">
+      <div class="site-card">
+        <div class="site-card-bar">
+          <div class="site-card-dots"><span></span><span></span><span></span></div>
+          <div class="site-card-url">clinicajardimdasemocoes.com.br</div>
+        </div>
+        <div class="site-card-preview">
+          <div class="preview-header">
+            <div class="preview-logo-area">
+              <div class="preview-logo-circle"></div>
+              <span class="preview-logo-txt">Jardim das Emoções</span>
+            </div>
+            <div class="preview-nav-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="preview-hero-block">
+            <div class="ph">Psicologia Infantil e Adolescente</div>
+            <div class="ps">Natal / RN · Desenvolvimento com excelência e propósito</div>
+            <div class="preview-btn">Agendar consulta</div>
+          </div>
+          <div class="preview-cards">
+            <div class="preview-card"><div class="preview-card-dot" style="background:var(--rosa)"></div><div class="line"></div><div class="line short"></div></div>
+            <div class="preview-card"><div class="preview-card-dot" style="background:var(--lilas)"></div><div class="line"></div><div class="line short"></div></div>
+            <div class="preview-card"><div class="preview-card-dot" style="background:var(--verde)"></div><div class="line"></div><div class="line short"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE INCLUI -->
+<section id="incluso" class="sec">
+  <div class="sec-inner">
+    <div class="sh"><span class="sh-n">01</span><h2 class="sh-t">O que está incluso</h2></div>
+    <div class="incluso-grid">
+      <div class="inc-card">
+        <div class="inc-icon">🎨</div>
+        <div class="inc-txt">
+          <h4>Finalização do site</h4>
+          <p>Ajustes finais no protótipo aprovado, refinamento visual, otimização para mobile e desktop, e preparação para publicação.</p>
+        </div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon">🌐</div>
+        <div class="inc-txt">
+          <h4>Domínio personalizado</h4>
+          <p>Registro e configuração do domínio próprio da clínica — o endereço oficial do site na internet.</p>
+        </div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon">🚀</div>
+        <div class="inc-txt">
+          <h4>Hospedagem e publicação</h4>
+          <p>Configuração completa da hospedagem, SSL (https), e publicação do site para acesso público com segurança.</p>
+        </div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon">🔧</div>
+        <div class="inc-txt">
+          <h4>Manutenção mensal</h4>
+          <p>A partir de 30 dias após a publicação — alterações de fotos, textos ou informações da clínica sempre que necessário.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divisor">
+
+<!-- INVESTIMENTO -->
+<section id="investimento" class="sec sec-dark">
+  <div class="sec-inner">
+    <div class="sh"><span class="sh-n">02</span><h2 class="sh-t">Investimento</h2></div>
+    <p style="color:var(--ts);font-size:14.5px;line-height:1.8;max-width:580px;margin-bottom:40px;">Dois planos de pagamento para a construção e publicação — escolha a forma que for mais conveniente. A manutenção mensal começa automaticamente 30 dias após o site ir ao ar.</p>
+
+    <div class="planos-grid" style="margin-bottom:20px;">
+
+      <!-- Plano Pix -->
+      <div class="plano rec">
+        <div class="plano-badge">✨ Melhor opção</div>
+        <div class="plano-nome">Pagamento<br><em>via Pix</em></div>
+        <div class="plano-desc">Construção, publicação e domínio personalizado — pagamento único com desconto no Pix.</div>
+        <div class="preco-table">
+          <div class="preco-row">
+            <span class="label">💰 Pix</span>
+            <span class="valor destaque">R$ 600,00</span>
+          </div>
+          <div class="preco-sep"></div>
+          <div class="preco-row">
+            <span class="label">💳 À vista no cartão</span>
+            <span class="valor">R$ 700,00</span>
+          </div>
+          <div class="preco-row">
+            <span class="label">📋 Boleto</span>
+            <span class="valor">R$ 700,00</span>
+          </div>
+        </div>
+        <ul class="plano-ul">
+          <li>Finalização e ajustes do site</li>
+          <li>Domínio personalizado incluso</li>
+          <li>Hospedagem e publicação</li>
+          <li>Certificado SSL (https)</li>
+          <li>Entrega completa do site publicado</li>
+        </ul>
+        <a href="https://wa.me/5584991236489?text=Ol%C3%A1%2C+Adson%21+Quero+seguir+com+o+site+do+Jardim+das+Emo%C3%A7%C3%B5es+%E2%80%94+pagamento+via+Pix+%28R%24+600%2C00%29." target="_blank" class="plano-cta">💬 Quero o site no Pix</a>
+      </div>
+
+      <!-- Plano Cartão/Boleto -->
+      <div class="plano">
+        <div class="plano-badge">Cartão ou Boleto</div>
+        <div class="plano-nome">Pagamento<br><em>parcelado</em></div>
+        <div class="plano-desc">Construção, publicação e domínio personalizado — disponível também no cartão de crédito parcelado.</div>
+        <div class="preco-table">
+          <div class="preco-row">
+            <span class="label">💳 À vista no cartão</span>
+            <span class="valor destaque">R$ 700,00</span>
+          </div>
+          <div class="preco-sep"></div>
+          <div class="preco-row">
+            <span class="label">📋 Boleto</span>
+            <span class="valor">R$ 700,00</span>
+          </div>
+          <div class="preco-row">
+            <span class="label">💰 Pix (com desconto)</span>
+            <span class="valor">R$ 600,00</span>
+          </div>
+        </div>
+        <ul class="plano-ul">
+          <li>Finalização e ajustes do site</li>
+          <li>Domínio personalizado incluso</li>
+          <li>Hospedagem e publicação</li>
+          <li>Certificado SSL (https)</li>
+          <li>Entrega completa do site publicado</li>
+        </ul>
+        <a href="https://wa.me/5584991236489?text=Ol%C3%A1%2C+Adson%21+Quero+seguir+com+o+site+do+Jardim+das+Emo%C3%A7%C3%B5es+%E2%80%94+pagamento+no+cart%C3%A3o%2Fboleto+%28R%24+700%2C00%29." target="_blank" class="plano-cta">💬 Quero o site no cartão</a>
+      </div>
+    </div>
+
+    <!-- Mensalidade -->
+    <div class="mensal-box" style="margin-bottom:20px;">
+      <div>
+        <div class="mensal-badge">Manutenção mensal</div>
+        <h4>Site sempre atualizado</h4>
+        <p>A partir de 30 dias após a publicação, a mensalidade de manutenção garante que o site esteja sempre funcionando e com as informações atualizadas — fotos, textos, horários ou qualquer outra alteração necessária.</p>
+      </div>
+      <div class="mensal-preco">
+        <div class="valor"><sup>R$</sup>100</div>
+        <div class="periodo">por mês · a partir do 2º mês</div>
+      </div>
+    </div>
+
+    <!-- Adicional: vídeo aniversário -->
+    <div class="adicional-box">
+      <div>
+        <div style="font-size:9px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--amarelo);background:rgba(245,217,122,0.1);border:1px solid rgba(245,217,122,0.25);padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:12px;">Adicional opcional</div>
+        <h4>🎂 Vídeo de Aniversário da Clínica</h4>
+        <p>Produção de um vídeo especial comemorativo do aniversário do Jardim das Emoções — pode ser contratado junto ou separado do site, a qualquer momento.</p>
+        <a href="https://wa.me/5584991236489?text=Ol%C3%A1%2C+Adson%21+Tenho+interesse+no+v%C3%ADdeo+de+anivers%C3%A1rio+do+Jardim+das+Emo%C3%A7%C3%B5es+%28R%24+150%2C00%29." target="_blank" class="adicional-cta">💬 Quero o vídeo</a>
+      </div>
+      <div>
+        <div class="adicional-preco">R$ 150<span>pagamento único</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo" class="sec sec-creme2">
+  <div class="sec-inner">
+    <div class="sh"><span class="sh-n">03</span><h2 class="sh-t">Como vai funcionar</h2></div>
+    <div class="processo">
+      <div class="proc-row">
+        <div class="proc-dot">01</div>
+        <div class="proc-body">
+          <h3 class="proc-h">Confirmação e início</h3>
+          <p class="proc-p">Com o pagamento confirmado, iniciamos os ajustes finais no protótipo já aprovado — refinamentos visuais, textos e otimizações para garantir a melhor experiência em todos os dispositivos.</p>
+        </div>
+      </div>
+      <div class="proc-row">
+        <div class="proc-dot">02</div>
+        <div class="proc-body">
+          <h3 class="proc-h">Registro do domínio</h3>
+          <p class="proc-p">Registramos o domínio personalizado da clínica — o endereço oficial do site — e configuramos todos os apontamentos necessários.</p>
+        </div>
+      </div>
+      <div class="proc-row">
+        <div class="proc-dot">03</div>
+        <div class="proc-body">
+          <h3 class="proc-h">Publicação e revisão final</h3>
+          <p class="proc-p">O site é publicado com hospedagem configurada, SSL ativo (https) e testado em mobile e desktop. Você aprova o resultado final antes de irmos ao ar oficialmente.</p>
+        </div>
+      </div>
+      <div class="proc-row" style="padding-bottom:0">
+        <div class="proc-dot">04</div>
+        <div class="proc-body">
+          <h3 class="proc-h">Manutenção contínua</h3>
+          <p class="proc-p">A partir de 30 dias após a publicação, a mensalidade de R$ 100,00 garante que o site esteja sempre atualizado — qualquer alteração de foto, texto ou informação é feita pela agência sem custo adicional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-sec">
+  <div class="cta-inner">
+    <div>
+      <h2 class="cta-h">Pronta para o site<br><em>ir ao ar?</em></h2>
+      <p class="cta-p">O protótipo já está aprovado — só falta a confirmação. Me chame no WhatsApp e publicamos o site do Jardim das Emoções o quanto antes.</p>
+    </div>
+    <a href="https://wa.me/5584991236489?text=Ol%C3%A1%2C+Adson%21+Quero+finalizar+e+publicar+o+site+do+Jardim+das+Emo%C3%A7%C3%B5es." target="_blank" class="cta-btn">💬 Falar pelo WhatsApp</a>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <div class="ft-logo"><span>Agência</span> Ângelo</div>
+  <div class="ft-info">Adson Ângelo · contato@agenciaangelo.com.br<br>Proposta válida por 15 dias · Julho 2026</div>
+</footer>
+
+</body>
+</html>
